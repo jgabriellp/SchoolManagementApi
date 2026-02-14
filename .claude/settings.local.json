@@ -1,0 +1,37 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(curl:*)",
+      "Bash(SA_TOKEN=\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2OThmMTY3N2VmNjZjNzM2Y2IxZDkxMGYiLCJlbWFpbCI6ImFkbWluQHNjaG9vbG1hbmFnZW1lbnQuY29tIiwiaHR0cDovL3NjaGVtYXMubWljcm9zb2Z0LmNvbS93cy8yMDA4LzA2L2lkZW50aXR5L2NsYWltcy9yb2xlIjoiU3VwZXJBZG1pbiIsImp0aSI6ImZhYmYzMjIyLTgzNDQtNDM2ZS04OWNhLWJlOTA1YWNiNjFiYiIsImV4cCI6MTc3MDk5Mzc3MCwiaXNzIjoiU2Nob29sTWFuYWdlbWVudEFwaSIsImF1ZCI6IlNjaG9vbE1hbmFnZW1lbnRBcHAifQ.svyT5v2Kq1ahLgRti7KQfX1rMcEkuGu_j52hWT46dgA\":*)",
+      "Bash(SCHOOL_ID=\"698f2a8d92439be0c3d09345\":*)",
+      "Bash(__NEW_LINE_841009b815384c44__ echo \"=== PASSO 3: Criar usuario Admin da escola ===\")",
+      "Bash(__NEW_LINE_841009b815384c44__ echo \"\")",
+      "Bash(ADMIN_TOKEN=\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2OThmMmFhMDkyNDM5YmUwYzNkMDkzNDciLCJlbWFpbCI6ImNhcmxvc0BzYW50b3NkdW1vbnQuZWR1LmJyIiwiaHR0cDovL3NjaGVtYXMubWljcm9zb2Z0LmNvbS93cy8yMDA4LzA2L2lkZW50aXR5L2NsYWltcy9yb2xlIjoiQWRtaW4iLCJqdGkiOiJiZWQ1OTFlZS1hMjE1LTQ5MjgtYWI1YS04YmE1ZTRiOGE4YTMiLCJzY2hvb2xfaWQiOiI2OThmMmE4ZDkyNDM5YmUwYzNkMDkzNDUiLCJzY2hvb2xfc2x1ZyI6ImVzY29sYS1tdW5pY2lwYWwtc2FudG9zLWR1bW9udCIsImV4cCI6MTc3MDk5Mzg0MCwiaXNzIjoiU2Nob29sTWFuYWdlbWVudEFwaSIsImF1ZCI6IlNjaG9vbE1hbmFnZW1lbnRBcHAifQ.NGf8Az97V7atfB49d-YJl7J7joegMjQoXNCEkbEGJ9g\")",
+      "Bash(AUTH=\"Authorization: Bearer $ADMIN_TOKEN\")",
+      "Bash(CLASS_ID=\"698f2ae392439be0c3d09355\")",
+      "Bash(SUBJ_PORT=\"698f2abf92439be0c3d0934c\")",
+      "Bash(SUBJ_MAT=\"698f2abf92439be0c3d0934d\":*)",
+      "Bash(S1=\"698f2ad492439be0c3d09352\")",
+      "Bash(S2=\"698f2ad492439be0c3d09353\")",
+      "Bash(S3=\"698f2ad492439be0c3d09354\")",
+      "Bash(__NEW_LINE_54b5ab5b596c2e1e__ echo \"===== NOTAS: Portugues \\(unidades 1-3\\) =====\")",
+      "Bash(__NEW_LINE_54b5ab5b596c2e1e__ echo \"\")",
+      "Bash(taskkill:*)",
+      "Bash(dotnet build:*)",
+      "Bash(__NEW_LINE_df84558baedc9fcc__ echo \"===== NOTAS: Portugues \\(unidades 1-3\\) =====\")",
+      "Bash(__NEW_LINE_df84558baedc9fcc__ echo \"\")",
+      "Bash(__NEW_LINE_162b00d025123a0c__ echo \"===== FREQUENCIA: Registrar dia 10/02 =====\")",
+      "Bash(__NEW_LINE_162b00d025123a0c__ echo \"\")",
+      "Bash(__NEW_LINE_d59dd6fd1cbf1c68__ echo \"===== RELATORIO: Pedro \\(1o Bimestre\\) =====\")",
+      "Bash(__NEW_LINE_d59dd6fd1cbf1c68__ echo \"\")",
+      "Bash(REPORT_PEDRO=\"698f2cf7005d77f20c11443d\")",
+      "Bash(__NEW_LINE_7829c6d24ff0408d__ echo \"===== ASSINAR RELATORIO DO PEDRO =====\")",
+      "Bash(__NEW_LINE_7829c6d24ff0408d__ echo \"\")",
+      "Bash(npx @angular/cli@18 new:*)",
+      "Bash(npm install:*)",
+      "Bash(npx tailwindcss init:*)",
+      "Bash(powershell -Command:*)",
+      "Bash(cmd //c \"wmic logicaldisk get caption,freespace,size\")"
+    ]
+  }
+}
