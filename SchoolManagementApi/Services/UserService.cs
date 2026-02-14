@@ -1,5 +1,7 @@
 using SchoolManagementApi.DTOs.User;
 using SchoolManagementApi.Infrastructure.Auth;
+using SchoolManagementApi.Infrastructure.MongoDb;
+using SchoolManagementApi.Models.Admin;
 using SchoolManagementApi.Models.Enums;
 using SchoolManagementApi.Models.Tenant;
 using SchoolManagementApi.Repositories.Interfaces;
@@ -10,10 +12,14 @@ namespace SchoolManagementApi.Services;
 public class UserService : IUserService
 {
     private readonly IUserRepository _userRepo;
+    private readonly MongoDbContext _adminContext;
+    private readonly TenantContext _tenantContext;
 
-    public UserService(IUserRepository userRepo)
+    public UserService(IUserRepository userRepo, MongoDbContext adminContext, TenantContext tenantContext)
     {
         _userRepo = userRepo;
+        _adminContext = adminContext;
+        _tenantContext = tenantContext;
     }
 
     public async Task<List<UserResponse>> GetAllAsync()
@@ -54,6 +60,17 @@ public class UserService : IUserService
         };
 
         await _userRepo.CreateAsync(user);
+
+        // Create email → school mapping in admin DB
+        if (!string.IsNullOrEmpty(_tenantContext.SchoolId))
+        {
+            await _adminContext.UserSchoolMappings.InsertOneAsync(new UserSchoolMapping
+            {
+                Email = request.Email,
+                SchoolId = _tenantContext.SchoolId
+            });
+        }
+
         return MapToResponse(user);
     }
 

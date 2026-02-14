@@ -15,15 +15,18 @@ public class SchoolService : ISchoolService
     private readonly ISchoolRepository _schoolRepo;
     private readonly TenantMongoDbFactory _tenantFactory;
     private readonly MongoDbIndexManager _indexManager;
+    private readonly MongoDbContext _adminContext;
 
     public SchoolService(
         ISchoolRepository schoolRepo,
         TenantMongoDbFactory tenantFactory,
-        MongoDbIndexManager indexManager)
+        MongoDbIndexManager indexManager,
+        MongoDbContext adminContext)
     {
         _schoolRepo = schoolRepo;
         _tenantFactory = tenantFactory;
         _indexManager = indexManager;
+        _adminContext = adminContext;
     }
 
     public async Task<List<SchoolResponse>> GetAllAsync()
@@ -75,6 +78,13 @@ public class SchoolService : ISchoolService
 
         var usersCollection = tenantDb.GetCollection<User>("users");
         await usersCollection.InsertOneAsync(adminUser);
+
+        // Create email → school mapping in admin DB
+        await _adminContext.UserSchoolMappings.InsertOneAsync(new UserSchoolMapping
+        {
+            Email = request.AdminEmail,
+            SchoolId = school.Id
+        });
 
         return MapToResponse(school);
     }

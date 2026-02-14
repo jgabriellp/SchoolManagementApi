@@ -5,6 +5,10 @@
     {
       "AbsoluteMoniker": "D:0:0:{07F9346B-6CE0-42F5-8FEF-1685BB732710}|SchoolManagementApi\\SchoolManagementApi.csproj|d:\\projetos asp.net\\schoolmanagementapi\\schoolmanagementapi\\schoolmanagementapi\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{07F9346B-6CE0-42F5-8FEF-1685BB732710}|SchoolManagementApi\\SchoolManagementApi.csproj|solutionrelative:schoolmanagementapi\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{07F9346B-6CE0-42F5-8FEF-1685BB732710}|SchoolManagementApi\\SchoolManagementApi.csproj|d:\\projetos asp.net\\schoolmanagementapi\\schoolmanagementapi\\schoolmanagementapi\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{07F9346B-6CE0-42F5-8FEF-1685BB732710}|SchoolManagementApi\\SchoolManagementApi.csproj|solutionrelative:schoolmanagementapi\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
     }
   ],
   "DocumentGroupContainers": [
@@ -14,8 +18,20 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 0,
+          "SelectedChildIndex": 1,
           "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "D:\\Projetos Asp.NET\\SchoolManagementAPI\\SchoolManagementApi\\SchoolManagementApi\\appsettings.json",
+              "RelativeDocumentMoniker": "SchoolManagementApi\\appsettings.json",
+              "ToolTip": "D:\\Projetos Asp.NET\\SchoolManagementAPI\\SchoolManagementApi\\SchoolManagementApi\\appsettings.json",
+              "RelativeToolTip": "SchoolManagementApi\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAAAlAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-02-14T15:21:35.381Z"
+            },
             {
               "$type": "Document",
               "DocumentIndex": 0,
@@ -24,7 +40,7 @@
               "RelativeDocumentMoniker": "SchoolManagementApi\\Program.cs",
               "ToolTip": "D:\\Projetos Asp.NET\\SchoolManagementAPI\\SchoolManagementApi\\SchoolManagementApi\\Program.cs",
               "RelativeToolTip": "SchoolManagementApi\\Program.cs",
-              "ViewState": "AgIAADAAAAAAAAAAAAAAAD4AAAAyAAAAAAAAAA==",
+              "ViewState": "AgIAAEAAAAAAAAAAAAAuwEcAAAAjAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-02-12T11:52:59.385Z",
               "EditorCaption": ""

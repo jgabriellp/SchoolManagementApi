@@ -82,8 +82,9 @@ builder.Services.AddCors(options =>
 
 var app = builder.Build();
 
-// Seed SuperAdmin
+// Seed SuperAdmin & create admin DB indexes
 await SeedSuperAdmin(app.Services);
+await CreateAdminIndexes(app.Services);
 
 // Middleware pipeline
 app.UseMiddleware<ExceptionHandlingMiddleware>();
@@ -129,4 +130,12 @@ static async Task SeedSuperAdmin(IServiceProvider services)
 
     await superAdminRepo.CreateAsync(admin);
     Console.WriteLine($"[Seed] SuperAdmin created: {email}");
+}
+
+static async Task CreateAdminIndexes(IServiceProvider services)
+{
+    using var scope = services.CreateScope();
+    var indexManager = scope.ServiceProvider.GetRequiredService<SchoolManagementApi.Infrastructure.MongoDb.MongoDbIndexManager>();
+    var adminContext = scope.ServiceProvider.GetRequiredService<SchoolManagementApi.Infrastructure.MongoDb.MongoDbContext>();
+    await indexManager.CreateAdminIndexesAsync(adminContext.Database);
 }

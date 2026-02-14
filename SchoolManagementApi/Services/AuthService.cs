@@ -1,7 +1,10 @@
 using Microsoft.Extensions.Options;
+using MongoDB.Driver;
 using SchoolManagementApi.Configuration;
 using SchoolManagementApi.DTOs.Auth;
 using SchoolManagementApi.Infrastructure.Auth;
+using SchoolManagementApi.Infrastructure.MongoDb;
+using SchoolManagementApi.Models.Tenant;
 using SchoolManagementApi.Repositories.Interfaces;
 using SchoolManagementApi.Services.Interfaces;
 
@@ -14,19 +17,25 @@ public class AuthService : IAuthService
     private readonly ISchoolRepository _schoolRepo;
     private readonly JwtTokenGenerator _jwtGenerator;
     private readonly JwtSettings _jwtSettings;
+    private readonly MongoDbContext _adminContext;
+    private readonly TenantMongoDbFactory _tenantFactory;
 
     public AuthService(
         ISuperAdminRepository superAdminRepo,
         IUserRepository userRepo,
         ISchoolRepository schoolRepo,
         JwtTokenGenerator jwtGenerator,
-        IOptions<JwtSettings> jwtSettings)
+        IOptions<JwtSettings> jwtSettings,
+        MongoDbContext adminContext,
+        TenantMongoDbFactory tenantFactory)
     {
         _superAdminRepo = superAdminRepo;
         _userRepo = userRepo;
         _schoolRepo = schoolRepo;
         _jwtGenerator = jwtGenerator;
         _jwtSettings = jwtSettings.Value;
+        _adminContext = adminContext;
+        _tenantFactory = tenantFactory;
     }
 
     public async Task<LoginResponse> SuperAdminLoginAsync(LoginRequest request)
@@ -57,15 +66,35 @@ public class AuthService : IAuthService
         };
     }
 
-    public async Task<LoginResponse> SchoolLoginAsync(LoginRequest request, string schoolId)
+    public async Task<LoginResponse> SchoolLoginAsync(LoginRequest request, string? schoolId)
     {
+        // If schoolId not provided, resolve from user_school_mappings
+        if (string.IsNullOrEmpty(schoolId))
+        {
+            var mapping = await _adminContext.UserSchoolMappings
+                .Find(m => m.Email == request.Email)
+                .FirstOrDefaultAsync();
+
+            if (mapping == null)
+                throw new UnauthorizedAccessException("Invalid email or password.");
+
+            schoolId = mapping.SchoolId;
+        }
+
         var school = await _schoolRepo.GetByIdAsync(schoolId)
             ?? throw new KeyNotFoundException("School not found.");
 
         if (!school.IsActive)
             throw new UnauthorizedAccessException("School is inactive.");
 
-        var user = await _userRepo.GetByEmailAsync(request.Email);
+        // Access tenant DB directly to avoid dependency on TenantContext
+        var tenantDb = _tenantFactory.GetDatabase(school.DatabaseName);
+        var usersCollection = tenantDb.GetCollection<User>("users");
+
+        var user = await usersCollection
+            .Find(u => u.Email == request.Email)
+            .FirstOrDefaultAsync();
+
         if (user == null || !PasswordHasher.Verify(request.Password, user.PasswordHash))
             throw new UnauthorizedAccessException("Invalid email or password.");
 
@@ -76,8 +105,11 @@ public class AuthService : IAuthService
             user.Id, user.Email, user.Role.ToString(), school.Id, school.Slug);
         var refreshToken = _jwtGenerator.GenerateRefreshToken();
 
-        await _userRepo.UpdateRefreshTokenAsync(
-            user.Id, refreshToken, DateTime.UtcNow.AddDays(_jwtSettings.RefreshTokenExpirationDays));
+        await usersCollection.UpdateOneAsync(
+            u => u.Id == user.Id,
+            Builders<User>.Update
+                .Set(u => u.RefreshToken, refreshToken)
+                .Set(u => u.RefreshTokenExpiryTime, DateTime.UtcNow.AddDays(_jwtSettings.RefreshTokenExpirationDays)));
 
         return new LoginResponse
         {

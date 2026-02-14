@@ -12,6 +12,7 @@ public class TenantResolutionMiddleware
     private static readonly string[] TenantFreePathPrefixes = new[]
     {
         "/api/auth/super-admin",
+        "/api/auth/login",
         "/api/schools",
         "/swagger",
         "/health"

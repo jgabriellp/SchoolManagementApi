@@ -15,7 +15,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SchoolManagementApi")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+a15f35edb78fd26cf03ede3297db2365f83075d7")]
 [assembly: System.Reflection.AssemblyProductAttribute("SchoolManagementApi")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SchoolManagementApi")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

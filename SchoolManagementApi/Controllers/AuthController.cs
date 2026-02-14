@@ -33,8 +33,6 @@ public class AuthController : ControllerBase
     public async Task<ActionResult<ApiResponse<LoginResponse>>> SchoolLogin([FromBody] LoginRequest request)
     {
         var schoolId = Request.Headers["X-School-Id"].FirstOrDefault();
-        if (string.IsNullOrEmpty(schoolId))
-            return BadRequest(ApiResponse<LoginResponse>.Fail("X-School-Id header is required."));
 
         var result = await _authService.SchoolLoginAsync(request, schoolId);
         return Ok(ApiResponse<LoginResponse>.Ok(result, "Login successful."));

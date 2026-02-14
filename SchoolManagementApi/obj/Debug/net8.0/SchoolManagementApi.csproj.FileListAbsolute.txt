@@ -98,3 +98,31 @@ D:\Projetos Asp.NET\SchoolManagementAPI\SchoolManagementApi\SchoolManagementApi\
 D:\Projetos Asp.NET\SchoolManagementAPI\SchoolManagementApi\SchoolManagementApi\obj\Debug\net8.0\SchoolManagementApi.pdb
 D:\Projetos Asp.NET\SchoolManagementAPI\SchoolManagementApi\SchoolManagementApi\obj\Debug\net8.0\SchoolManagementApi.genruntimeconfig.cache
 D:\Projetos Asp.NET\SchoolManagementAPI\SchoolManagementApi\SchoolManagementApi\obj\Debug\net8.0\ref\SchoolManagementApi.dll
+D:\Projetos Asp.NET\SchoolManagementAPI\SchoolManagementApi\SchoolManagementApi\obj\Debug\net8.0\SchoolManagementApi.sourcelink.json
+C:\Users\Jogap\AppData\Local\Temp\schoolbuild\appsettings.Development.json
+C:\Users\Jogap\AppData\Local\Temp\schoolbuild\appsettings.json
+C:\Users\Jogap\AppData\Local\Temp\schoolbuild\SchoolManagementApi.staticwebassets.endpoints.json
+C:\Users\Jogap\AppData\Local\Temp\schoolbuild\LatoFont\Lato-Black.ttf
+C:\Users\Jogap\AppData\Local\Temp\schoolbuild\LatoFont\Lato-BlackItalic.ttf
+C:\Users\Jogap\AppData\Local\Temp\schoolbuild\LatoFont\Lato-Bold.ttf
+C:\Users\Jogap\AppData\Local\Temp\schoolbuild\LatoFont\Lato-BoldItalic.ttf
+C:\Users\Jogap\AppData\Local\Temp\schoolbuild\LatoFont\Lato-ExtraBold.ttf
+C:\Users\Jogap\AppData\Local\Temp\schoolbuild\LatoFont\Lato-ExtraBoldItalic.ttf
+C:\Users\Jogap\AppData\Local\Temp\schoolbuild\LatoFont\Lato-ExtraLight.ttf
+C:\Users\Jogap\AppData\Local\Temp\schoolbuild\LatoFont\Lato-ExtraLightItalic.ttf
+C:\Users\Jogap\AppData\Local\Temp\schoolbuild\LatoFont\Lato-Italic.ttf
+C:\Users\Jogap\AppData\Local\Temp\schoolbuild\LatoFont\Lato-Light.ttf
+C:\Users\Jogap\AppData\Local\Temp\schoolbuild\LatoFont\Lato-LightItalic.ttf
+C:\Users\Jogap\AppData\Local\Temp\schoolbuild\LatoFont\Lato-Medium.ttf
+C:\Users\Jogap\AppData\Local\Temp\schoolbuild\LatoFont\Lato-MediumItalic.ttf
+C:\Users\Jogap\AppData\Local\Temp\schoolbuild\LatoFont\Lato-Regular.ttf
+C:\Users\Jogap\AppData\Local\Temp\schoolbuild\LatoFont\Lato-SemiBold.ttf
+C:\Users\Jogap\AppData\Local\Temp\schoolbuild\LatoFont\Lato-SemiBoldItalic.ttf
+C:\Users\Jogap\AppData\Local\Temp\schoolbuild\LatoFont\Lato-Thin.ttf
+C:\Users\Jogap\AppData\Local\Temp\schoolbuild\LatoFont\Lato-ThinItalic.ttf
+C:\Users\Jogap\AppData\Local\Temp\schoolbuild\LatoFont\OFL.txt
+C:\Users\Jogap\AppData\Local\Temp\schoolbuild\SchoolManagementApi.exe
+C:\Users\Jogap\AppData\Local\Temp\schoolbuild\SchoolManagementApi.deps.json
+C:\Users\Jogap\AppData\Local\Temp\schoolbuild\SchoolManagementApi.runtimeconfig.json
+C:\Users\Jogap\AppData\Local\Temp\schoolbuild\SchoolManagementApi.dll
+C:\Users\Jogap\AppData\Local\Temp\schoolbuild\SchoolManagementApi.pdb

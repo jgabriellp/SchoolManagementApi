@@ -1,10 +1,20 @@
 using MongoDB.Driver;
+using SchoolManagementApi.Models.Admin;
 using SchoolManagementApi.Models.Tenant;
 
 namespace SchoolManagementApi.Infrastructure.MongoDb;
 
 public class MongoDbIndexManager
 {
+    public async Task CreateAdminIndexesAsync(IMongoDatabase adminDatabase)
+    {
+        var mappingsCollection = adminDatabase.GetCollection<UserSchoolMapping>("user_school_mappings");
+        await mappingsCollection.Indexes.CreateOneAsync(
+            new CreateIndexModel<UserSchoolMapping>(
+                Builders<UserSchoolMapping>.IndexKeys.Ascending(m => m.Email),
+                new CreateIndexOptions { Unique = true }));
+    }
+
     public async Task CreateIndexesAsync(IMongoDatabase database)
     {
         // Users
